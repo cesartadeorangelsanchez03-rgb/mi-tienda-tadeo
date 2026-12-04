@@ -360,4 +360,17 @@ footer {
     .producto-carrito {
         flex-wrap: wrap;
     }
+
+
+    .navegacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px;
+}
+
+.navegacion a {
+  white-space: nowrap;
+}
 }
