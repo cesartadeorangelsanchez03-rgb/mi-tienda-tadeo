@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSafe | Protección Digital</title>
+
+    <!-- ICONO DE LA PESTAÑA -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='85'%3E%F0%9F%9B%A1%EF%B8%8F%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🛡️ CyberSafe</h1>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#amenazas">Amenazas</a>
+        <a href="#productos">Servicios</a>
+        <a href="#contacto">Contacto</a>
+
+        <button class="boton-carrito" id="abrirCarrito">
+            🛒 Carrito (<span id="contador">0</span>)
+        </button>
+    </nav>
+</header>
+
+<section class="inicio" id="inicio">
+    <h2>¡Protege tu mundo digital!</h2>
+
+    <p>
+        En CyberSafe nos preocupamos por tu seguridad.
+        Conoce las amenazas informáticas y descubre
+        nuestros servicios para proteger tu información.
+    </p>
+
+    <a href="#productos" class="boton">Ver servicios</a>
+</section>
+
+<section id="amenazas">
+    <h2 class="titulo">¿Qué son las amenazas informáticas?</h2>
+
+    <div class="info">
+        <p>
+            Las amenazas informáticas son situaciones o programas
+            que pueden afectar la seguridad de los dispositivos,
+            sistemas y datos personales.
+        </p>
+
+        <p><b>Virus:</b> Programas maliciosos que pueden alterar
+        el funcionamiento de una computadora.</p>
+
+        <p><b>Phishing:</b> Engaños que buscan obtener información
+        personal mediante mensajes o páginas falsas.</p>
+
+        <p><b>Malware:</b> Software diseñado para causar daños
+        o realizar actividades no autorizadas.</p>
+
+        <p><b>Robo de información:</b> Acceso no autorizado
+        a datos personales o confidenciales.</p>
+    </div>
+</section>
+
+<section id="productos">
+    <h2 class="titulo">Nuestros productos y servicios</h2>
+
+    <div class="contenedor">
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600"
+            alt="Seguridad informática">
+
+            <h3>Antivirus básico</h3>
+
+            <p>Asesoría para elegir e instalar una solución antivirus legítima.</p>
+
+            <div class="precio">$199 MXN</div>
+
+            <button class="boton agregar"
+                data-id="1"
+                data-nombre="Antivirus básico"
+                data-precio="199">
+                Agregar al carrito
+            </button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=600"
+            alt="Seguridad digital">
+
+            <h3>Asesoría informática</h3>
+
+            <p>Orientación sobre contraseñas seguras, privacidad y protección de cuentas.</p>
+
+            <div class="precio">$150 MXN</div>
+
+            <button class="boton agregar"
+                data-id="2"
+                data-nombre="Asesoría informática"
+                data-precio="150">
+                Agregar al carrito
+            </button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600"
+            alt="Computadora portátil">
+
+            <h3>Revisión de seguridad</h3>
+
+            <p>Revisión básica de configuraciones de seguridad de tu computadora.</p>
+
+            <div class="precio">$180 MXN</div>
+
+            <button class="boton agregar"
+                data-id="3"
+                data-nombre="Revisión de seguridad"
+                data-precio="180">
+                Agregar al carrito
+            </button>
+        </div>
+
+        <div class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=600"
+            alt="Guía digital">
+
+            <h3>Guía de protección digital</h3>
+
+            <p>Aprende a identificar virus, fraudes y amenazas informáticas.</p>
+
+            <div class="precio">$50 MXN</div>
+
+            <button class="boton agregar"
+                data-id="4"
+                data-nombre="Guía de protección digital"
+                data-precio="50">
+                Agregar al carrito
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section>
+    <h2 class="titulo">¿Por qué elegir CyberSafe?</h2>
+
+    <div class="info">
+        <p>✔ Información fácil de comprender.</p>
+        <p>✔ Recomendaciones de seguridad digital.</p>
+        <p>✔ Protección de datos personales.</p>
+        <p>✔ Orientación para prevenir amenazas informáticas.</p>
+        <p>✔ Precios accesibles.</p>
+    </div>
+</section>
+
+<!-- VENTANA DEL CARRITO -->
+<div class="fondo-modal" id="fondoCarrito">
+    <div class="ventana">
+
+        <button class="cerrar" id="cerrarCarrito">✖</button>
+
+        <h2>🛒 Mi carrito</h2>
+
+        <div id="listaCarrito">
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <h3 class="total">
+            Total: $<span id="total">0</span> MXN
+        </h3>
+
+        <button class="boton comprar" id="irCompra">
+            Realizar compra
+        </button>
+
+    </div>
+</div>
+
+<!-- VENTANA DE COMPRA -->
+<div class="fondo-modal" id="fondoCompra">
+    <div class="ventana">
+
+        <button class="cerrar" id="cerrarCompra">✖</button>
+
+        <h2>Finalizar compra</h2>
+
+        <p>Completa los siguientes datos para generar tu pedido.</p>
+
+        <form id="formCompra">
+
+            <label>Nombre completo:</label>
+            <input type="text" id="nombre" required
+            placeholder="Escribe tu nombre">
+
+            <label>Correo electrónico:</label>
+            <input type="email" id="correo" required
+            placeholder="ejemplo@correo.com">
+
+            <label>Forma de pago:</label>
+            <select id="pago" required>
+                <option value="">Selecciona una opción</option>
+                <option value="Pago de demostración">Pago de demostración</option>
+            </select>
+
+            <div class="resumen">
+                Total de tu pedido: $<span id="totalCompra">0</span> MXN
+            </div>
+
+            <button type="submit" class="boton comprar">
+                Confirmar pedido
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<!-- CONFIRMACIÓN -->
+<div class="fondo-modal" id="fondoConfirmacion">
+    <div class="ventana confirmacion">
+
+        <h2>✅ ¡Pedido registrado!</h2>
+
+        <p id="mensajeConfirmacion"></p>
+
+        <button class="boton" id="terminar">
+            Finalizar
+        </button>
+
+    </div>
+</div>
+
+<section class="contacto" id="contacto">
+    <h2>Contáctanos</h2>
+    <p>CyberSafe – Protección Digital</p>
+    <p>Tu seguridad en Internet es nuestra prioridad.</p>
+    <p>Correo:cesartadeorangelsanchez03@gmail.com</p>
+</section>
+
+<footer>
+    <p>© 2026 CyberSafe | Proyecto escolar de informática</p>
+</footer>
+
+<script src="carrito.js"></script>
+
+</body>
+</html>
